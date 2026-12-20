@@ -70,7 +70,7 @@
 (function () {
   MJDI.init();
   const { qs } = MJD;
-  const BASE = location.origin + location.pathname.replace(/qr\.html$/, '');
+  const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
   async function boot() {
     const params = new URLSearchParams(location.search);
     let slug = params.get('r') || '';
