@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MJD MENU | منيو إلكتروني بكود QR للمطاعم والكافيهات في عُمان</title>
+<meta name="description" content="منيو إلكتروني بكود QR للمطاعم والكافيهات في سلطنة عُمان. عربي وإنجليزي، بألوانك وشعارك، تعدّله بنفسك ويظهر فوراً — بدون طباعة وبدون تطبيق. جرّب مجاناً.">
+<meta name="theme-color" content="#5A0B1F">
+<meta property="og:title" content="MJD MENU | منيو إلكتروني بكود QR">
+<meta property="og:description" content="منيو مطعمك على جوال العميل بمسحة QR. عربي وإنجليزي، تعديل فوري، وبدون طباعة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="landing.css?v=1">
+</head>
+<body class="landing">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="l-top">
+  <div class="wrap l-top__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V6l7 5 7-5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand__text">MJD MENU</span>
+    </a>
+    <nav class="l-nav">
+      <a href="#why" data-en="Why digital">ليه منيو إلكتروني</a>
+      <a href="#features" data-en="Features">المميزات</a>
+      <a href="#price" data-en="Price">السعر</a>
+      <a href="#faq" data-en="FAQ">أسئلة</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="lang-btn" type="button" data-action="lang">EN</button>
+    <a class="btn btn--brand btn--sm" href="admin.html" data-en="Owner login">دخول أصحاب المطاعم</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="l-hero">
+    <div class="wrap l-hero__grid">
+      <div>
+        <span class="l-hero__pill" id="heroPill">منيو إلكتروني للمطاعم والكافيهات · سلطنة عُمان</span>
+        <h1 id="heroTitle">منيو مطعمك على جوال العميل… بمسحة واحدة</h1>
+        <p class="l-hero__sub" id="heroSub">منيو إلكتروني بالعربي والإنجليزي، بألوانك وشعارك. غيّر السعر أو أضف طبقاً ويظهر فوراً على كل الطاولات — بدون طباعة وبدون تطبيق.</p>
+        <div class="l-hero__cta">
+          <a class="btn" href="#price" id="ctaMain" data-en="Start free trial">ابدأ التجربة المجانية</a>
+          <a class="btn btn--outline-light" href="#" id="demoLink" data-en="See a live demo menu">شوف منيو تجريبي</a>
+        </div>
+        <p class="l-hero__note" id="ctaNote">بدون بطاقة بنكية · بدون عقد · تلغي متى شئت</p>
+        <div class="l-hero__stats">
+          <div class="l-stat"><b id="statTrial">7 أيام</b><span data-en="Free trial">تجربة مجانية</span></div>
+          <div class="l-stat"><b id="statPrice">15 ر.ع.</b><span data-en="Per month">في الشهر</span></div>
+          <div class="l-stat"><b>5 دقائق</b><span data-en="To go live">ويكون منيوك شغّال</span></div>
+        </div>
+      </div>
+      <div class="l-phone">
+        <div class="l-phone__frame"><div class="l-phone__screen">
+          <div class="l-phone__bar"><small>MJD MENU</small><b id="phoneName">مطعم الأصيل العُماني</b></div>
+          <div class="l-phone__chips" id="phoneChips"></div>
+          <div class="l-phone__list" id="phoneList"></div>
+        </div></div>
+        <div class="l-phone__qr"><canvas id="heroQr" width="124" height="124"></canvas><span>امسح وشوف</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec l-sec--tight">
+    <div class="wrap">
+      <div class="l-logos">
+        <span data-en="No app for the customer">بدون تطبيق للعميل</span>
+        <span data-en="Arabic + English">عربي وإنجليزي</span>
+        <span data-en="Instant edits">تعديل فوري</span>
+        <span data-en="One QR, forever">كود واحد للطباعة</span>
+        <span data-en="Your own link">رابط باسم مطعمك</span>
+        <span data-en="OMR prices">أسعار بالريال العماني</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec l-band" id="why">
+    <div class="wrap">
+      <div class="l-sec__head">
+        <span class="l-sec__eyebrow" data-en="The real cost">التكلفة الحقيقية</span>
+        <h2 data-en="The paper menu costs you more than you think">المنيو الورقي بيكلفك أكتر مما تتخيل</h2>
+        <p data-en="Every price change means a new print run, and the customer still chooses from a list without photos.">كل تعديل في السعر معناه طباعة جديدة، والعميل بيختار من قائمة بلا صور.</p>
+      </div>
+      <div class="l-compare">
+        <div class="l-compare__col l-compare__col--bad">
+          <h3><span class="badge badge--muted">×</span> <span data-en="Paper menu">المنيو الورقي</span></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="Any price change means printing again">أي تغيير في السعر = طباعة جديدة</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="You wait for the printer, or cross things out with a pen">تنتظر المطبعة، أو تشطب بالقلم</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="It gets dirty, torn and handled by everyone">يتّسخ ويتمزق وتتناقله الأيدي</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="Names and prices only, so the customer hesitates">أسماء وأسعار فقط، والعميل يتردد</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="One language per copy">لغة واحدة لكل نسخة</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="A sold-out dish stays on the page">الصنف اللي خلص يفضل مكتوب</span></li>
+          </ul>
+        </div>
+        <div class="l-compare__col l-compare__col--good">
+          <h3><span class="badge badge--gold">MJD MENU</span> <span data-en="With MJD MENU">مع MJD MENU</span></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Change the price from your phone, it shows instantly">تغيّر السعر من جوالك فيظهر فوراً</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Print the QR once, edit forever">كود QR تطبعه مرة، وتعدّل متى شئت</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Opens clean on every customer's phone">يفتح نظيف على جوال كل عميل</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Photo, description and calories for every dish">صورة ووصف وسعرات لكل طبق</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Arabic and English on the same QR">عربي وإنجليزي بنفس الكود</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span data-en="Hide a sold-out dish with one tap">تخفي الصنف الناقص بضغطة</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="features">
+    <div class="wrap">
+      <div class="l-sec__head">
+        <span class="l-sec__eyebrow" data-en="Everything included">كل حاجة داخلة</span>
+        <h2 data-en="Everything your menu needs">كل حاجة يحتاجها منيوك</h2>
+        <p data-en="No add-ons, no commission, no extra app to install.">بدون إضافات مدفوعة، بدون عمولة، وبدون تطبيق يتثبّت.</p>
+      </div>
+      <div class="l-feats" id="feats"></div>
+    </div>
+  </section>
+
+  <section class="l-sec l-band--dark">
+    <div class="wrap">
+      <div class="l-sec__head">
+        <span class="l-sec__eyebrow" data-en="How it works">بيشتغل إزاي</span>
+        <h2 data-en="Three steps and your menu is live">٣ خطوات ويكون منيوك شغّال</h2>
+      </div>
+      <div class="l-steps">
+        <div class="l-step"><h3 data-en="Create your restaurant">أنشئ مطعمك</h3><p data-en="Name, logo, colours and phone number. Your own link is ready in a minute.">الاسم والشعار والألوان ورقم التواصل. رابطك الخاص يكون جاهز في دقيقة.</p></div>
+        <div class="l-step"><h3 data-en="Add your dishes">أضف أصنافك</h3><p data-en="Sections, dishes, prices in OMR, photos, offers. Add from your phone.">أقسام وأصناف وأسعار بالريال العماني وصور وعروض. تضيفها من جوالك.</p></div>
+        <div class="l-step"><h3 data-en="Print the QR">اطبع الكود</h3><p data-en="Download the QR or the table card, print it once, and put it on the tables.">نزّل كود QR أو كارت الطاولة، اطبعه مرة، وحطه على الطاولات.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec l-band" id="price">
+    <div class="wrap">
+      <div class="l-sec__head">
+        <span class="l-sec__eyebrow" data-en="One price">سعر واحد</span>
+        <h2 data-en="One monthly price, no commission">سعر شهري واحد، وبدون عمولة</h2>
+        <p data-en="Whatever the number of dishes or tables. Pay monthly or yearly.">مهما كان عدد الأصناف أو الطاولات. تدفع شهرياً أو سنوياً.</p>
+      </div>
+      <div class="l-price">
+        <div class="l-price__card">
+          <span class="l-price__tag" data-en="Full package">الباقة الكاملة</span>
+          <div class="l-price__amount"><b id="priceMonth">15</b><span id="priceCur">ر.ع. / شهر</span></div>
+          <p class="l-price__year" id="priceYear">أو 150 ر.ع. في السنة (شهرين مجاناً)</p>
+          <ul class="l-price__list" id="priceList"></ul>
+          <a class="btn btn--brand btn--block" href="#" id="waCta" data-en="Start now on WhatsApp">ابدأ الآن على واتساب</a>
+          <p style="font-size:.76rem;color:var(--ink-soft);margin-block-start:10px" id="priceNote"></p>
+        </div>
+        <div class="l-price__side">
+          <h3 data-en="What happens after the trial?">وبعد التجربة؟</h3>
+          <p id="termsText"></p>
+          <h3 style="margin-block-start:16px" data-en="Do I need a card?">محتاج بطاقة بنكية؟</h3>
+          <p data-en="No. We open the trial without any card, and you pay only when you decide to continue.">لا. التجربة تُفتح بدون أي بطاقة، وتدفع بس لما تقرر تكمل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec">
+    <div class="wrap">
+      <div class="l-demo">
+        <div class="l-demo__qr"><canvas id="demoQr" width="264" height="264"></canvas></div>
+        <div>
+          <h3 data-en="Scan it with your phone camera">امسحه بكاميرا جوالك</h3>
+          <p data-en="This is a real demo menu, filled with a full Omani restaurant menu — sections, photos, prices and an offer. Open a dish, switch the language, and see how it feels.">ده منيو تجريبي حقيقي، معمول بمنيو مطعم عماني كامل — أقسام وصور وأسعار وعرض. افتح صنف، غيّر اللغة، وشوف الإحساس بنفسك.</p>
+          <a class="l-demo__link" id="demoUrl" href="#"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec l-sec--tight" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="l-sec__head"><h2 data-en="Questions restaurant owners ask">أسئلة يسألها أصحاب المطاعم</h2></div>
+      <div class="l-faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="l-sec l-band" id="contact">
+    <div class="wrap wrap--narrow">
+      <div class="l-contact">
+        <div class="l-contact__card">
+          <h3 data-en="Talk to us">اتكلم معانا</h3>
+          <p style="font-size:.86rem;color:var(--ink-soft)" id="contactNote"></p>
+          <a class="btn btn--brand" id="waContact" href="#" data-en="WhatsApp">واتساب</a>
+        </div>
+        <div class="l-contact__card" id="contactCard"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">MJD MENU</p>
+        <p id="footAbout" style="margin-block-start:6px"></p>
+      </div>
+      <nav>
+        <p style="color:var(--on-dark);font-weight:600;margin-block-end:8px" data-en="Links">روابط</p>
+        <p><a href="index.html" data-en="Home">الرئيسية</a></p>
+        <p><a href="#" id="footDemo" data-en="Demo menu">المنيو التجريبي</a></p>
+        <p><a href="admin.html" data-en="Owner login">دخول أصحاب المطاعم</a></p>
+      </nav>
+      <div>
+        <p style="color:var(--on-dark);font-weight:600;margin-block-end:8px" data-en="Contact">تواصل</p>
+        <p id="footContact"></p>
+      </div>
+    </div>
+    <p class="footer-legal">© <span id="year"></span> MJD MENU · <span data-en="All rights reserved">جميع الحقوق محفوظة</span></p>
+  </div>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="i18n.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="vendor/qrcode.js?v=1"></script>
+<script src="qr.js?v=1"></script>
+<script src="landing.js?v=1"></script>
+</body>
+</html>

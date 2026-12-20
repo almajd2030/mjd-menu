@@ -1,0 +1,122 @@
+/* =========================================================================
+   MJD MENU — صفحة المنيو العامة (اللي بيفتحها العميل بعد مسح الكود)
+   ========================================================================= */
+
+body.menu-page { background: var(--bg); padding-block-end: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+/* ------------------------------------------------------------------ هيرو */
+.m-hero { position: relative; background: var(--grad-hero); color: var(--on-dark); overflow: hidden; }
+.m-hero__cover { position: absolute; inset: 0; }
+.m-hero__cover img { width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.m-hero__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,5,10,.35) 0%, rgba(25,5,10,.72) 55%, rgba(25,5,10,.92) 100%); }
+.m-hero__inner { position: relative; z-index: 1; padding: 18px 0 0; }
+.m-hero__bar { display: flex; align-items: center; gap: 8px; }
+.m-hero__bar .brand__text { color: var(--on-dark); font-size: .92rem; letter-spacing: .06em; }
+.m-hero__bar .icon-btn, .m-hero__bar .lang-btn { background: rgba(255,247,236,.12); border-color: rgba(255,247,236,.3); color: var(--on-dark); }
+.m-hero__id { display: flex; align-items: center; gap: 13px; margin-block-start: 22px; }
+.m-hero__logo { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; border: 2px solid rgba(201,149,42,.55); background: #3B0A16; flex: 0 0 auto; }
+.m-hero__name { font-size: clamp(1.35rem, 6.2vw, 1.9rem); line-height: 1.25; }
+.m-hero__tag { font-size: .86rem; color: var(--on-dark-soft); margin-block-start: 4px; line-height: 1.55; max-width: 34ch; }
+.m-hero__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px 16px; }
+.m-hero__pill { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,247,236,.12); border: 1px solid rgba(255,247,236,.28); color: var(--on-dark); }
+.m-hero__pill svg { width: 14px; height: 14px; }
+.m-hero__pill--gold { background: rgba(201,149,42,.2); border-color: rgba(201,149,42,.5); color: #F5E4BE; }
+
+/* ------------------------------------------------------------------ بحث */
+.m-search { position: relative; margin-block-end: 16px; }
+.m-search input {
+  width: 100%; min-height: 48px; padding-inline: 44px 14px; border-radius: 999px;
+  border: 1px solid rgba(255,247,236,.32); background: rgba(255,247,236,.13); color: var(--on-dark);
+  font: inherit; font-size: .92rem;
+}
+.m-search input::placeholder { color: rgba(255,247,236,.65); }
+.m-search input:focus { background: rgba(255,247,236,.2); outline: none; border-color: var(--accent); }
+.m-search svg { position: absolute; inset-inline-start: 14px; inset-block-start: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: rgba(255,247,236,.75); }
+
+/* ------------------------------------------------------- بطاقة معلومات */
+.m-info { margin-block-start: -14px; position: relative; z-index: 2; }
+.m-info__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 8px; }
+.m-info__row { display: flex; align-items: flex-start; gap: 8px; font-size: .82rem; color: var(--ink-soft); }
+.m-info__row svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--brand); margin-block-start: 2px; }
+.m-info__row b { color: var(--ink); font-weight: 600; }
+.m-demo { display: flex; gap: 8px; align-items: center; background: #FDF0D8; border: 1px solid #EBD3A4; color: #6B4A06; border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; margin-block-start: 10px; }
+
+/* ------------------------------------------------------------- شريط الفئات */
+.m-catbar { position: sticky; top: 0; z-index: 30; background: rgba(251,247,242,.96); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); padding-block: 10px; }
+.m-catbar__inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.m-catbar__inner::-webkit-scrollbar { display: none; }
+.m-catbar .chip { min-height: 36px; font-size: .82rem; }
+.m-catbar .chip .ico { font-size: .95rem; line-height: 1; }
+
+/* ----------------------------------------------------------------- أقسام */
+.m-sec { padding-block-start: 18px; }
+.m-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-block-end: 10px; }
+.m-sec__title { font-size: 1.12rem; display: flex; align-items: center; gap: 8px; }
+.m-sec__title span.ico { font-size: 1.1rem; }
+.m-sec__count { font-size: .74rem; color: var(--ink-soft); }
+.m-list { display: grid; gap: 10px; }
+
+/* ------------------------------------------------------------- كارت الصنف */
+.m-item {
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: stretch;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 9px; cursor: pointer; text-align: start; width: 100%;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.m-item:hover { border-color: #D9C4A6; box-shadow: var(--shadow-sm); }
+.m-item__art { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(150deg, #F7E9D8, #EFDCC4); display: grid; place-items: center; min-height: 92px; }
+.m-item__art img { width: 100%; height: 100%; object-fit: cover; }
+.m-item__art .mono { font-size: 1.5rem; font-weight: 700; color: #B08A55; }
+.m-item__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-block: 2px; }
+.m-item__name { font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.m-item__desc { font-size: .78rem; color: var(--ink-soft); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-item__foot { margin-block-start: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block-start: 4px; }
+.m-price { font-weight: 700; font-size: .98rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+.m-price small { font-size: .68rem; font-weight: 600; color: var(--ink-soft); margin-inline-start: 3px; }
+.m-price--old { font-size: .76rem; color: var(--ink-soft); text-decoration: line-through; font-weight: 500; }
+.m-item.is-off .m-item__art img { filter: grayscale(.7) opacity(.55); }
+.m-item.is-off .m-item__name { color: var(--ink-soft); }
+.m-item__tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.m-item__tags .badge { font-size: .62rem; padding: 1px 7px; }
+
+/* ------------------------------------------------------------------ شيت */
+.m-sheet__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); }
+.m-sheet__body { padding: 16px; }
+.m-sheet__name { font-size: 1.22rem; }
+.m-sheet__desc { margin-block-start: 8px; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; }
+.m-sheet__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 12px; }
+.m-sheet__price { display: flex; align-items: baseline; gap: 10px; margin-block-start: 14px; }
+.m-sheet__price .m-price { font-size: 1.4rem; }
+
+/* ------------------------------------------------------------ شريط سفلي */
+.m-bottombar {
+  position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 50;
+  background: rgba(255,255,255,.97); border-block-start: 1px solid var(--line);
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 20px rgba(31,23,14,.06);
+}
+.m-bottombar__inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.m-act { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; font-size: .72rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+.m-act svg { width: 21px; height: 21px; color: var(--brand); }
+.m-act--wa svg { color: #1F8A4C; }
+.m-act:hover { background: var(--surface-2); }
+
+/* -------------------------------------------------------------- فوتر المنيو */
+.m-foot { padding-block: 26px 18px; text-align: center; color: var(--ink-soft); font-size: .78rem; }
+.m-foot__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-weight: 700; margin-block-start: 8px; }
+.m-foot__brand svg { width: 16px; height: 16px; }
+
+/* ------------------------------------------------------------ سطح المكتب */
+@media (min-width: 760px) {
+  .m-list { grid-template-columns: 1fr 1fr; }
+  .m-hero__inner { padding-block-start: 22px; }
+  .m-hero__id { margin-block-start: 30px; }
+  .m-hero__logo { width: 78px; height: 78px; }
+  .m-info__card { grid-template-columns: 1fr 1fr; }
+  .m-bottombar { display: none; }
+  body.menu-page { padding-block-end: 0; }
+}
+@media (min-width: 1024px) {
+  .m-list { grid-template-columns: repeat(3, 1fr); }
+  .m-hero__inner { padding-block-end: 8px; }
+}

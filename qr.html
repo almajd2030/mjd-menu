@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارت الطاولة | MJD MENU</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+<style>
+  body { background: var(--bg-deep); padding: 18px; }
+  .toolbar { max-width: 420px; margin: 0 auto 14px; display: flex; gap: 8px; }
+  .toolbar .btn { flex: 1; }
+  .tent {
+    width: min(420px, 100%); margin: 0 auto; background: #fff; border-radius: 20px;
+    box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--line);
+  }
+  .tent__top { background: var(--grad-hero); color: var(--on-dark); padding: 22px 20px; text-align: center; }
+  .tent__logo { width: 58px; height: 58px; border-radius: 16px; object-fit: cover; margin: 0 auto 10px; border: 2px solid rgba(201,149,42,.5); }
+  .tent__name { font-size: 1.3rem; }
+  .tent__tag { font-size: .78rem; color: var(--on-dark-soft); margin-block-start: 4px; }
+  .tent__body { padding: 20px; text-align: center; }
+  .tent__qr { background: #fff; padding: 10px; border-radius: 16px; border: 1px solid var(--line); display: inline-block; }
+  .tent__qr canvas { display: block; width: 220px; height: 220px; }
+  .tent__cta { font-size: 1.02rem; font-weight: 700; margin-block-start: 14px; }
+  .tent__how { font-size: .8rem; color: var(--ink-soft); margin-block-start: 4px; line-height: 1.7; }
+  .tent__link { font-size: .68rem; color: var(--ink-soft); word-break: break-all; margin-block-start: 12px; direction: ltr; }
+  .tent__foot { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; border-block-start: 1px solid var(--line); font-size: .7rem; color: var(--ink-soft); background: var(--surface-2); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .tent { box-shadow: none; border: 1px solid #ddd; width: 100%; max-width: none; }
+    @page { size: A5; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn--brand" type="button" id="printBtn" data-en="Print">طباعة</button>
+  <a class="btn btn--ghost" id="menuLink" href="#" data-en="Open menu">فتح المنيو</a>
+</div>
+
+<div class="tent" id="tent">
+  <div class="tent__top">
+    <img class="tent__logo" id="logo" alt="" hidden>
+    <h1 class="tent__name" id="rName">…</h1>
+    <p class="tent__tag" id="rTag"></p>
+  </div>
+  <div class="tent__body">
+    <div class="tent__qr"><canvas id="qr" width="220" height="220"></canvas></div>
+    <p class="tent__cta" data-en="Scan the code to see the menu">امسح الكود تشوف المنيو</p>
+    <p class="tent__how" data-en="No app, no login — the menu opens on your phone instantly.">بدون تطبيق وبدون تسجيل — المنيو يفتح على جوالك فوراً.</p>
+    <p class="tent__link" id="link"></p>
+  </div>
+  <div class="tent__foot">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19V6l7 5 7-5v13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-en="Electronic menu by MJD MENU">منيو إلكتروني من MJD MENU</span>
+  </div>
+</div>
+
+<script src="config.js?v=1"></script>
+<script src="i18n.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="vendor/qrcode.js?v=1"></script>
+<script src="qr.js?v=1"></script>
+<script>
+(function () {
+  MJDI.init();
+  const { qs } = MJD;
+  const BASE = location.origin + location.pathname.replace(/qr\.html$/, '');
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    let slug = params.get('r') || '';
+    try {
+      const settings = await MJD.settings();
+      if (!slug) slug = settings.demo_slug || '';
+      const r = await MJD.restaurantBySlug(slug);
+      if (!r) return;
+      qs('#rName').textContent = MJDI.isAr() ? r.name_ar : (r.name_en || r.name_ar);
+      qs('#rTag').textContent = (MJDI.isAr() ? r.tagline_ar : (r.tagline_en || r.tagline_ar)) || '';
+      if (r.logo_url) { const l = qs('#logo'); l.src = r.logo_url; l.hidden = false; }
+      const url = BASE + 'menu.html?r=' + encodeURIComponent(r.slug);
+      qs('#link').textContent = url.replace(/^https?:\/\//, '');
+      qs('#menuLink').href = url;
+      MJDQR.draw(qs('#qr'), url, { size: 220, dark: '#5A0B1F' });
+      document.title = r.name_ar + ' — ' + 'كارت الطاولة';
+    } catch (e) { console.error(e); }
+  }
+  qs('#printBtn').addEventListener('click', function () { window.print(); });
+  boot();
+})();
+</script>
+</body>
+</html>
