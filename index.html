@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MJD MENU — تم نقل المنيو</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px;
+    background: #1B0A12; color: #F3E7DA;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    text-align: center;
+  }
+  .card { max-width: 520px; width: 100%; }
+  .mark { font-size: 13px; letter-spacing: .32em; color: #D8B25A; margin-bottom: 22px; }
+  h1 { font-size: 24px; line-height: 1.5; margin: 0 0 14px; font-weight: 700; }
+  p { font-size: 15px; line-height: 1.9; margin: 0 0 22px; color: #C6B6A6; }
+  a.btn {
+    display: inline-block; padding: 13px 26px; border-radius: 10px; text-decoration: none;
+    background: #D8B25A; color: #1B0A12; font-weight: 700; font-size: 15px;
+  }
+  .en { direction: ltr; text-align: center; margin-top: 26px; font-size: 13px; color: #9B8B7B; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">MJD MENU</div>
+    <h1>المنيو انتقل إلى عنوان جديد</h1>
+    <p>هذه الصفحة لم تعد تعرض المنيو. المنيو يعمل الآن على العنوان الجديد أدناه، وسيتم تحويلك إليه تلقائيًا.</p>
+    <a class="btn" id="go" href="https://mjd-menu.netlify.app/">فتح المنيو</a>
+    <div class="en">The menu has moved to a new address and now runs at mjd-menu.netlify.app. You will be redirected automatically.</div>
+  </div>
+<script>
+  (function () {
+    var dest = "https://mjd-menu.netlify.app" + location.pathname.replace(/^\/(mjd-menu)?\/?/, "/") + location.search + location.hash;
+    if (!/\.html(\?|#|$)/.test(location.pathname)) dest = "https://mjd-menu.netlify.app/" + location.search + location.hash;
+    document.getElementById("go").href = dest;
+    setTimeout(function () { location.replace(dest); }, 1800);
+  })();
+</script>
+</body>
+</html>
