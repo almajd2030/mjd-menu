@@ -7,6 +7,20 @@
   const S = {};      // settings
   let demoUrl = '';
 
+  /* النصوص الإنجليزية للنصوص اللي بتيجي من قاعدة البيانات (العربي هو الأساس) */
+  const EN = {
+    platform_tagline: 'Electronic menus for restaurants and cafés in Oman',
+    hero_title: 'Your menu on the guest\u2019s phone \u2014 one scan away',
+    hero_sub: 'A bilingual electronic menu in your own colours and logo. Change a price or add a dish and it shows instantly on every table \u2014 no printing, no app.',
+    cta_text: 'Start the free trial',
+    cta_note: 'No card \u00b7 No contract \u00b7 Cancel any time',
+    price_note: 'One flat monthly price per restaurant, whatever the number of dishes or tables. Pay monthly or yearly.',
+    subscription_terms: 'Monthly subscription. The first 7 days are free with no commitment. You can cancel any time and your menu stays live until the end of the paid period. No commission on orders.',
+    about_text: 'MJD MENU is an Omani platform for restaurants and cafés: a QR electronic menu, Arabic and English, edited from your phone and seen by the guest instantly.',
+    contact_note: 'WhatsApp: 9 am \u2013 9 pm, Saturday \u2013 Thursday'
+  };
+  const T2 = (key, arValue) => MJDI.isAr() ? (arValue || '') : (EN[key] || arValue || '');
+
   const ICONS = {
     qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>',
     edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4 16.5z"/><path d="m14 7 3 3"/></svg>',
@@ -57,17 +71,17 @@
 
   function fill() {
     const set = (id, v) => { const el = qs('#' + id); if (el && v) el.textContent = v; };
-    set('heroTitle', S.hero_title);
-    set('heroSub', S.hero_sub);
-    set('heroPill', S.platform_tagline);
-    set('ctaNote', S.cta_note);
-    set('ctaMain', S.cta_text);
+    set('heroTitle', T2('hero_title', S.hero_title));
+    set('heroSub', T2('hero_sub', S.hero_sub));
+    set('heroPill', T2('platform_tagline', S.platform_tagline));
+    set('ctaNote', T2('cta_note', S.cta_note));
+    set('ctaMain', T2('cta_text', S.cta_text));
     set('priceMonth', S.price_monthly);
-    set('priceNote', S.price_note);
-    set('termsText', S.subscription_terms);
-    set('contactNote', S.contact_note);
-    set('footAbout', S.about_text);
-    const cur = S.currency_label || 'ر.ع.';
+    set('priceNote', T2('price_note', S.price_note));
+    set('termsText', T2('subscription_terms', S.subscription_terms));
+    set('contactNote', T2('contact_note', S.contact_note));
+    set('footAbout', T2('about_text', S.about_text));
+    const cur = MJDI.isAr() ? (S.currency_label || 'ر.ع.') : 'OMR';
     set('priceCur', cur + ' / ' + T('شهر', 'month'));
     if (S.price_yearly) set('priceYear', T('أو ' + S.price_yearly + ' ' + cur + ' في السنة (شهرين مجاناً)', 'Or ' + S.price_yearly + ' ' + cur + ' a year (two months free)'));
     if (S.trial_days) set('statTrial', T(S.trial_days + ' أيام', S.trial_days + ' days'));
