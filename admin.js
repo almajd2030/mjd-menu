@@ -23,7 +23,7 @@
     down2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>'
   };
 
-  const BASE = location.origin + location.pathname.replace(/admin\.html$/, '');
+  const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
   const menuUrl = (slug) => BASE + 'menu.html?r=' + encodeURIComponent(slug);
   const qrUrl = (slug) => BASE + 'qr.html?r=' + encodeURIComponent(slug);
 
