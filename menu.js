@@ -123,7 +123,7 @@
       : '<span class="mono">' + esc((name(it) || '?').trim().charAt(0)) + '</span>';
 
     const priceHtml = state.r.show_prices === false ? '' :
-      '<span class="m-price">' + money(price) + '<small>' + T('ر.ع.', 'OMR') + '</small></span>' +
+      '<span class="m-price">' + money(price) + '<small>&nbsp;' + T('ر.ع.', 'OMR') + '</small></span>' +
       (old && old > price ? '<span class="m-price--old">' + money(old) + '</span>' : '');
 
     return '<button class="m-item' + (it.available ? '' : ' is-off') + '" type="button" data-item="' + esc(it.id) + '">' +
@@ -205,7 +205,7 @@
     if (it.calories) tags.push('<span class="badge">' + it.calories + T(' سعرة', ' kcal') + '</span>');
 
     const price = state.r.show_prices === false ? '' :
-      '<div class="m-sheet__price"><span class="m-price">' + money(it.price) + '<small>' + T('ر.ع.', 'OMR') + '</small></span>' +
+      '<div class="m-sheet__price"><span class="m-price">' + money(it.price) + '<small>&nbsp;' + T('ر.ع.', 'OMR') + '</small></span>' +
       (it.old_price && Number(it.old_price) > Number(it.price) ? '<span class="m-price--old">' + money(it.old_price) + '</span>' : '') + '</div>';
 
     const wa = waLink(state.r.whatsapp || state.r.phone, T('السلام عليكم، عايز أستفسر عن: ', 'Hello, I would like to ask about: ') + name(it));

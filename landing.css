@@ -140,3 +140,13 @@ body.landing { background: var(--bg); }
   .l-feats { grid-template-columns: repeat(3, 1fr); }
   .l-sec { padding-block: 60px; }
 }
+
+/* زر الدخول: نص قصير على الجوال */
+.l-login__short { display: none; }
+.l-login { white-space: nowrap; }
+@media (max-width: 560px) {
+  .l-login__long { display: none; }
+  .l-login__short { display: inline; }
+  .l-top__inner { gap: 8px; }
+  .brand__text { font-size: .95rem; }
+}

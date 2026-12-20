@@ -34,12 +34,12 @@ body.menu-page { background: var(--bg); padding-block-end: calc(74px + env(safe-
 .m-search svg { position: absolute; inset-inline-start: 14px; inset-block-start: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: rgba(255,247,236,.75); }
 
 /* ------------------------------------------------------- بطاقة معلومات */
-.m-info { margin-block-start: -14px; position: relative; z-index: 2; }
+.m-info { margin-block-start: 12px; position: relative; z-index: 2; }
 .m-info__card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 8px; }
 .m-info__row { display: flex; align-items: flex-start; gap: 8px; font-size: .82rem; color: var(--ink-soft); }
 .m-info__row svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--brand); margin-block-start: 2px; }
 .m-info__row b { color: var(--ink); font-weight: 600; }
-.m-demo { display: flex; gap: 8px; align-items: center; background: #FDF0D8; border: 1px solid #EBD3A4; color: #6B4A06; border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; margin-block-start: 10px; }
+.m-demo { display: flex; gap: 8px; align-items: flex-start; background: #FDF0D8; border: 1px solid #EBD3A4; color: #6B4A06; border-radius: var(--radius-sm); padding: 8px 12px; font-size: .78rem; margin-block-start: 10px; }
 
 /* ------------------------------------------------------------- شريط الفئات */
 .m-catbar { position: sticky; top: 0; z-index: 30; background: rgba(251,247,242,.96); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); padding-block: 10px; }
@@ -120,3 +120,6 @@ body.menu-page { background: var(--bg); padding-block-end: calc(74px + env(safe-
   .m-list { grid-template-columns: repeat(3, 1fr); }
   .m-hero__inner { padding-block-end: 8px; }
 }
+
+/* أيقونات صغيرة داخل التنبيهات */
+.m-demo svg { width: 18px; height: 18px; flex: 0 0 auto; margin-block-start: 2px; }
