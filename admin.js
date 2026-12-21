@@ -637,7 +637,7 @@
         currency: 'OMR',
         status: 'trial',
         trial_ends_at: end,
-        plan_price: Number(state.settings.price_monthly || 15),
+        plan_price: Number(state.settings.price_monthly || 30),
         show_prices: true,
         visible: true,
         sort_order: state.restaurants.length * 10
