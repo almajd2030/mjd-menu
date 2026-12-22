@@ -150,3 +150,5 @@ body.landing { background: var(--bg); }
   .l-top__inner { gap: 8px; }
   .brand__text { font-size: .95rem; }
 }
+
+.footer-seal { display: block; width: 60px; height: 60px; border-radius: 50%; margin-block-end: 8px; }
