@@ -48,9 +48,19 @@ window.MJD = (function () {
     if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
     else localStorage.removeItem(SESSION_KEY);
   }
+  function jwtExpired(t) {
+    try {
+      const p = JSON.parse(atob(String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return !!(p && p.exp) && (p.exp * 1000) < (Date.now() + 5000);
+    } catch (e) { return false; }
+  }
   function accessToken() {
     if (!session) loadSession();
-    return session && session.access_token ? session.access_token : CFG.key;
+    if (session && session.access_token) {
+      if (jwtExpired(session.access_token)) { saveSession(null); return CFG.key; }
+      return session.access_token;
+    }
+    return CFG.key;
   }
 
   /* -------------------------------------------------------------- الطلبات */
@@ -66,6 +76,11 @@ window.MJD = (function () {
     let body = null;
     try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
     if (!res.ok) {
+      if (res.status === 401 && !opts._anonRetry && headers.Authorization !== 'Bearer ' + CFG.key) {
+        saveSession(null);
+        settingsCache = { at: 0, data: null };
+        return request(path, Object.assign({}, opts, { _anonRetry: true }));
+      }
       const msg = (body && (body.message || body.error_description || body.error)) || ('HTTP ' + res.status);
       const err = new Error(msg);
       err.status = res.status;
